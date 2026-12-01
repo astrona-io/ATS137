@@ -1,6 +1,34 @@
+<p align="center">
+  <a href="https://astrona.io/courses/docker-fundamentals">
+    <img src="https://astrona.io/courses/docker-fundamentals/domains/ATS137.svg" alt="ATS137: Images and Registries, part of the Docker Fundamentals course on Astrona" width="100%">
+  </a>
+</p>
+
 # Docker Fundamentals - Images and Registries (ATS137)
 
-Course material for the Images and Registries domain of Docker Fundamentals, the Astrona training path [ATP026](https://github.com/astrona-io/ATP026).
+Learn how Docker stores and names images: list them, pull them from a registry by tag or by digest, read their layers, and remove the ones you no longer need. This is the second domain of Docker Fundamentals, a course for complete beginners.
+
+This domain is 15% of Docker Fundamentals, the Astrona training path [ATP026](https://github.com/astrona-io/ATP026). You read how each feature works, try it in your own playground, and then prove it in a graded lab. Take the course on [Astrona](https://astrona.io/courses/docker-fundamentals).
+
+## What you will learn
+
+- List Local Images
+- Registries, Image Names, Tags And Digests
+- Image Layers
+- Remove Images And Reclaim Space
+
+## How the course works
+
+- **Reading pages** explain one idea at a time, with real commands and output.
+- **Playgrounds** are private, ungraded Ubuntu 24.04 virtual machines (QEMU) for following along.
+- **Labs** give you a short task in a fresh virtual machine and grade the result.
+- **Knowledge checks** close each module with a short quiz.
+
+You start playgrounds and labs with the `astrona` CLI, and work in a browser workspace with a terminal ready to use.
+
+## Contributing
+
+Found a mistake or want to improve something? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

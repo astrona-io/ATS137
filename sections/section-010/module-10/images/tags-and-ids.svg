@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Tags point to image IDs</title>
+  <desc id="desc">Four names on the left: alpine:3.24.4, probe:1.0 and probe:latest point to the image f59abe656b69; probe:2.0 and busybox:1.37.0 point to the image a7dbc319b143. A tag points to one image; an image can have many tags.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <text x="130" y="30" text-anchor="middle" class="label">NAMES (repository:tag)</text>
+  <text x="580" y="30" text-anchor="middle" class="label">IMAGES (ID)</text>
+  <rect x="30" y="45" width="200" height="36" rx="6" class="box"/>
+  <text x="130" y="68" text-anchor="middle" class="code">alpine:3.24.4</text>
+  <rect x="30" y="95" width="200" height="36" rx="6" class="blue"/>
+  <text x="130" y="118" text-anchor="middle" class="code">probe:1.0</text>
+  <rect x="30" y="145" width="200" height="36" rx="6" class="blue"/>
+  <text x="130" y="168" text-anchor="middle" class="code">probe:latest</text>
+  <rect x="30" y="195" width="200" height="36" rx="6" class="blue"/>
+  <text x="130" y="218" text-anchor="middle" class="code">probe:2.0</text>
+  <rect x="30" y="245" width="200" height="36" rx="6" class="box"/>
+  <text x="130" y="268" text-anchor="middle" class="code">busybox:1.37.0</text>
+  <rect x="470" y="80" width="220" height="70" rx="8" class="ok"/>
+  <text x="580" y="110" text-anchor="middle" class="code strong">f59abe656b69</text>
+  <text x="580" y="132" text-anchor="middle">13.2MB on disk, once</text>
+  <rect x="470" y="200" width="220" height="70" rx="8" class="ok"/>
+  <text x="580" y="230" text-anchor="middle" class="code strong">a7dbc319b143</text>
+  <text x="580" y="252" text-anchor="middle">6.09MB on disk, once</text>
+  <path d="M230 63 L470 105" class="line"/>
+  <path d="M230 113 L470 115" class="line"/>
+  <path d="M230 163 L470 125" class="line"/>
+  <path d="M230 213 L470 228" class="line"/>
+  <path d="M230 263 L470 242" class="line"/>
+</svg>

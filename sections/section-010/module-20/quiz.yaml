@@ -1,0 +1,169 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats137-010-02
+course_id: ATS137
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Registries, Image Names, Tags And Digests
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats137-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe what a registry is.
+  source_readings:
+  - sections/section-010/module-20/course-010-registries-and-image-names.md
+  prompt: What is a registry?
+  options:
+  - id: a
+    text: The local list that `docker image ls` shows.
+    explanation: That is the local image store on the machine.
+  - id: b
+    text: A file that lists the tags of one image.
+    explanation: A registry is a server, not a file.
+  - id: c
+    text: A server that stores images in repositories and sends them to Docker Engine.
+    explanation: Correct. Docker Hub is the default registry.
+  correct_option: c
+  explanation: Docker Engine pulls images from registries and pushes images to them.
+- id: ats137-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Expand a short image name.
+  source_readings:
+  - sections/section-010/module-20/course-010-registries-and-image-names.md
+  prompt: What full name does Docker use for `nginx`?
+  options:
+  - id: a
+    text: '`docker.io/library/nginx:latest`'
+    explanation: Correct. Docker fills in the registry, the namespace and the tag.
+  - id: b
+    text: '`localhost/nginx:latest`'
+    explanation: '`localhost` is used only when the name says so.'
+  - id: c
+    text: '`docker.io/nginx:stable`'
+    explanation: The default namespace is `library`, and the default tag is `latest`.
+  correct_option: a
+  explanation: '`latest` is an ordinary tag, not a promise of the newest version.'
+- id: ats137-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Identify the registry part of an image name.
+  source_readings:
+  - sections/section-010/module-20/course-010-registries-and-image-names.md
+  prompt: Where does `docker push myuser/app:1.0` send the image?
+  options:
+  - id: a
+    text: To a registry on the host `myuser`.
+    explanation: Docker treats the first part as a registry only with a dot, a colon or `localhost`.
+  - id: b
+    text: To Docker Hub, in the namespace `myuser`.
+    explanation: Correct. The first part has no dot, no colon and is not `localhost`, so it is a namespace on Docker Hub.
+  - id: c
+    text: To the last registry you logged in to.
+    explanation: The name decides the registry, not the last login.
+  correct_option: b
+  explanation: A private registry must be part of the name, as in `registry.example.com/app:1.0`.
+- id: ats137-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find images with docker search.
+  source_readings:
+  - sections/section-010/module-20/course-010-registries-and-image-names.md
+  prompt: Which statement about `docker search` is right?
+  options:
+  - id: a
+    text: It searches Docker Hub only and needs a connection to it.
+    explanation: Correct. Other registries are not searched.
+  - id: b
+    text: It searches the local images and every configured registry.
+    explanation: It never searches local images or other registries.
+  - id: c
+    text: It lists every tag of a repository.
+    explanation: It lists repositories, not tags.
+  correct_option: a
+  explanation: To see the tags in a private registry, ask its API, such as `/v2/<name>/tags/list`.
+- id: ats137-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Compare tags and digests.
+  source_readings:
+  - sections/section-010/module-20/course-020-tags-and-digests.md
+  prompt: A deployment must always run exactly the image that was tested. What should it reference?
+  options:
+  - id: a
+    text: The tag `latest`.
+    explanation: '`latest` can move to new content at any time.'
+  - id: b
+    text: The digest, as in `nginx@sha256:...`.
+    explanation: Correct. A digest always names the same content.
+  - id: c
+    text: A version tag such as `1.30.8-alpine`.
+    explanation: The owner can still move a version tag to new content.
+  correct_option: b
+  explanation: A tag is a movable pointer. A digest is a hash of the manifest and cannot change.
+- id: ats137-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read digests of local images.
+  source_readings:
+  - sections/section-010/module-20/course-020-tags-and-digests.md
+  prompt: Which field of `docker image inspect` shows the digest an image was pulled by?
+  options:
+  - id: a
+    text: '`RepoDigests`'
+    explanation: Correct. It lists `repository@digest` entries.
+  - id: b
+    text: '`RepoTags`'
+    explanation: That field lists names with tags.
+  - id: c
+    text: '`Config.Env`'
+    explanation: That field holds environment variables.
+  correct_option: a
+  explanation: '`docker image ls --digests` shows the same digest in the list.'
+- id: ats137-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Push an image to a private registry.
+  source_readings:
+  - sections/section-010/module-20/course-030-push-and-pull-with-a-registry.md
+  prompt: A registry runs at `localhost:5000`. What must you do before `docker push` can send `busybox:1.37.0` there?
+  options:
+  - id: a
+    text: Tag it with a name that starts with `localhost:5000`, such as `localhost:5000/beacon:1.0`.
+    explanation: Correct. The push goes to the registry named in the image name.
+  - id: b
+    text: Run `docker push --registry localhost:5000 busybox:1.37.0`.
+    explanation: '`docker push` has no option to choose the registry. The name does it.'
+  - id: c
+    text: Nothing; push sends every image to the local registry.
+    explanation: Without the registry in the name, the push goes to Docker Hub.
+  correct_option: a
+  explanation: The registry part of the name decides where the push goes.
+- id: ats137-010-02-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the registry API.
+  source_readings:
+  - sections/section-010/module-20/course-030-push-and-pull-with-a-registry.md
+  prompt: Which request returns the tags of the repository `beacon` in the registry at `localhost:5000`?
+  options:
+  - id: a
+    text: '`GET http://localhost:5000/v2/beacon/tags/list`'
+    explanation: Correct. The registry API lists tags at this path.
+  - id: b
+    text: '`GET http://localhost:5000/v2/_catalog/beacon`'
+    explanation: '`/v2/_catalog` lists repositories, not tags.'
+  - id: c
+    text: '`docker image ls localhost:5000/beacon`'
+    explanation: That lists local names only, not what the registry holds.
+  correct_option: a
+  explanation: A `HEAD` request for a manifest returns the digest in the `Docker-Content-Digest` header.

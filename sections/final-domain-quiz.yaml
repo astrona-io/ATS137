@@ -1,0 +1,244 @@
+# Final domain knowledge check across all modules.
+schema_version: 1
+kind: question_bank
+id: ats137-final
+course_id: ATS137
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats137-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List local images with docker image ls.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-docker-image-ls-shows.md
+  prompt: A colleague runs `docker image ls` to see which versions of nginx Docker Hub offers. What does the command show?
+  options:
+  - id: a
+    text: Every tag of nginx on Docker Hub.
+    explanation: The command does not contact Docker Hub. It lists local images only.
+  - id: b
+    text: The images on the local machine and the newest tag on Docker Hub.
+    explanation: It adds nothing from a registry. Only local images appear.
+  - id: c
+    text: Only the images stored on the local machine.
+    explanation: Correct. `docker image ls` lists the local image store and never asks a registry.
+  correct_option: c
+  explanation: The local image list holds what was pulled or built on this machine. Registries are not part of it.
+- id: ats137-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the columns of docker image ls.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-docker-image-ls-shows.md
+  prompt: In the default output of `docker image ls` on Docker Engine 29, what does `U` in the `EXTRA` column mean?
+  options:
+  - id: a
+    text: The image has an update on Docker Hub.
+    explanation: The list never checks a registry for updates.
+  - id: b
+    text: The image has no tag.
+    explanation: An image without a name shows as `<untagged>` in the `IMAGE` column.
+  - id: c
+    text: The image is still downloading.
+    explanation: Images appear in the list only after the pull finishes.
+  - id: d
+    text: A container uses the image.
+    explanation: Correct. `U` marks images in use by a container.
+  correct_option: d
+  explanation: An empty `EXTRA` field means no container uses the image.
+- id: ats137-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the relation between tags and image IDs.
+  source_readings:
+  - sections/section-010/module-10/course-020-tags-ids-and-sizes.md
+  prompt: '`docker image ls` shows `probe:1.0` and `probe:1.1` with the same ID. What is true?'
+  options:
+  - id: a
+    text: Docker stores two copies with the same content.
+    explanation: '`docker tag` copies nothing. It only records another name for the image ID.'
+  - id: b
+    text: One of the two images is broken.
+    explanation: Several names for one ID is normal after `docker tag`.
+  - id: c
+    text: Both names point to one image, stored once.
+    explanation: Correct. The same ID means the same image, however many names it has.
+  correct_option: c
+  explanation: The ID identifies the image content. Tags are names that point to it.
+- id: ats137-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe what a registry is.
+  source_readings:
+  - sections/section-010/module-20/course-010-registries-and-image-names.md
+  prompt: What is a registry?
+  options:
+  - id: a
+    text: The local list that `docker image ls` shows.
+    explanation: That is the local image store on the machine.
+  - id: b
+    text: A file that lists the tags of one image.
+    explanation: A registry is a server, not a file.
+  - id: c
+    text: A server that stores images in repositories and sends them to Docker Engine.
+    explanation: Correct. Docker Hub is the default registry.
+  correct_option: c
+  explanation: Docker Engine pulls images from registries and pushes images to them.
+- id: ats137-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Expand a short image name.
+  source_readings:
+  - sections/section-010/module-20/course-010-registries-and-image-names.md
+  prompt: What full name does Docker use for `nginx`?
+  options:
+  - id: a
+    text: '`docker.io/library/nginx:latest`'
+    explanation: Correct. Docker fills in the registry, the namespace and the tag.
+  - id: b
+    text: '`localhost/nginx:latest`'
+    explanation: '`localhost` is used only when the name says so.'
+  - id: c
+    text: '`docker.io/nginx:stable`'
+    explanation: The default namespace is `library`, and the default tag is `latest`.
+  correct_option: a
+  explanation: '`latest` is an ordinary tag, not a promise of the newest version.'
+- id: ats137-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Identify the registry part of an image name.
+  source_readings:
+  - sections/section-010/module-20/course-010-registries-and-image-names.md
+  prompt: Where does `docker push myuser/app:1.0` send the image?
+  options:
+  - id: a
+    text: To a registry on the host `myuser`.
+    explanation: Docker treats the first part as a registry only with a dot, a colon or `localhost`.
+  - id: b
+    text: To Docker Hub, in the namespace `myuser`.
+    explanation: Correct. The first part has no dot, no colon and is not `localhost`, so it is a namespace on Docker Hub.
+  - id: c
+    text: To the last registry you logged in to.
+    explanation: The name decides the registry, not the last login.
+  correct_option: b
+  explanation: A private registry must be part of the name, as in `registry.example.com/app:1.0`.
+- id: ats137-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Describe an image as a stack of layers.
+  source_readings:
+  - sections/section-010/module-30/course-010-an-image-is-a-stack-of-layers.md
+  prompt: Which Dockerfile instructions add a file system layer to an image?
+  options:
+  - id: a
+    text: '`ENV`, `LABEL` and `CMD`'
+    explanation: These change only the image configuration.
+  - id: b
+    text: '`RUN`, `COPY` and `ADD`'
+    explanation: Correct. These instructions change files.
+  - id: c
+    text: Every instruction adds one layer.
+    explanation: Configuration instructions add a history row but no layer.
+  correct_option: b
+  explanation: Count layers with `RootFS.Layers`, not with history rows.
+- id: ats137-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why deleting files in a later step does not shrink an image.
+  source_readings:
+  - sections/section-010/module-30/course-010-an-image-is-a-stack-of-layers.md
+  prompt: A Dockerfile has `RUN head -c 5000000 /dev/urandom > /opt/blob.bin` and, in a later step, `RUN rm /opt/blob.bin`. What happens to the image size?
+  options:
+  - id: a
+    text: The 5 MB stay in the image, because the file is still in the lower layer.
+    explanation: Correct. The later layer only marks the file as deleted.
+  - id: b
+    text: The image shrinks by 5 MB, because the file is gone.
+    explanation: Lower layers are read-only. The bytes stay in them.
+  - id: c
+    text: The build fails, because a layer cannot delete files.
+    explanation: The build works; the file only becomes invisible.
+  correct_option: a
+  explanation: Create and delete temporary files in the same `RUN` step.
+- id: ats137-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how images share layers.
+  source_readings:
+  - sections/section-010/module-30/course-010-an-image-is-a-stack-of-layers.md
+  prompt: Two images on one machine use the same Alpine base layer. How much space does that layer take?
+  options:
+  - id: a
+    text: It is stored once per image.
+    explanation: Layers with the same digest are not stored twice.
+  - id: b
+    text: It is stored once and shared by both images.
+    explanation: Correct. Docker Engine stores each layer once per machine.
+  - id: c
+    text: It is stored once per container.
+    explanation: Containers add only their own writable layer.
+  correct_option: b
+  explanation: A registry also skips layers that the other side already has during a push or pull.
+- id: ats137-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Remove image names with docker image rm.
+  source_readings:
+  - sections/section-010/module-40/course-010-remove-images-with-rmi.md
+  prompt: '`alpine:3.24.4` and `cargo:1.0` have the same ID. What does `docker image rm cargo:1.0` do?'
+  options:
+  - id: a
+    text: It deletes the image, so `alpine:3.24.4` is gone too.
+    explanation: The image is deleted only with its last name.
+  - id: b
+    text: It fails, because the image has two names.
+    explanation: That failure happens when you remove by ID, not by name.
+  - id: c
+    text: 'It removes only the name `cargo:1.0` and prints `Untagged: cargo:1.0`.'
+    explanation: Correct. The image stays for its other name.
+  correct_option: c
+  explanation: '`Deleted:` lines appear only when the last name goes and no container uses the image.'
+- id: ats137-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain removal conflicts.
+  source_readings:
+  - sections/section-010/module-40/course-010-remove-images-with-rmi.md
+  prompt: '`docker image rm f59abe656b69` fails with `image is referenced in multiple repositories`. Why?'
+  options:
+  - id: a
+    text: The ID names the image, which has several names, and Docker refuses to guess.
+    explanation: Correct. Remove the names one by one, or force it on purpose.
+  - id: b
+    text: A running container uses the image.
+    explanation: That conflict names the container that uses the image.
+  - id: c
+    text: The ID is too short.
+    explanation: Short IDs work when they are unique.
+  correct_option: a
+  explanation: With `-f`, Docker Engine removes every name and the image.
+- id: ats137-final-q12
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Remove an image that a container uses.
+  source_readings:
+  - sections/section-010/module-40/course-010-remove-images-with-rmi.md
+  prompt: The container `orbit` runs from `cargo:1.0`. What happens with `docker image rm -f cargo:1.0`?
+  options:
+  - id: a
+    text: The container stops and the image is deleted.
+    explanation: '`-f` on `docker image rm` never stops containers.'
+  - id: b
+    text: The name is removed, the image stays because the container uses it, and it becomes dangling.
+    explanation: Correct. The container keeps running and shows a bare ID.
+  - id: c
+    text: The command fails even with `-f`.
+    explanation: With a name, `-f` removes the name.
+  correct_option: b
+  explanation: The safe order is to remove the container first, then the image.

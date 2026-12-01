@@ -1,0 +1,57 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-137-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+# The lab runs in one Ubuntu 24.04 VM. Change the base image only on the
+# image.source line below (one place per lab).
+runtime:
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 20
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: layer-count
+    description: layers-137-0301.txt holds the number of layers of report-137-0301:1.0
+    type: file
+    source: vm/validate-layer-count.sh
+    points: 1
+  - name: env-value
+    description: port-137-0301.txt holds the value of REPORT_PORT in the image configuration
+    type: file
+    source: vm/validate-env-value.sh
+    points: 1
+  - name: largest-step
+    description: largest-137-0301.txt holds the build step that added the largest layer
+    type: file
+    source: vm/validate-largest-step.sh
+    points: 1

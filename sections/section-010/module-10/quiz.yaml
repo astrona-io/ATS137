@@ -1,0 +1,175 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats137-010-01
+course_id: ATS137
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: List Local Images
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats137-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List local images with docker image ls.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-docker-image-ls-shows.md
+  prompt: A colleague runs `docker image ls` to see which versions of nginx Docker Hub offers. What does the command show?
+  options:
+  - id: a
+    text: Every tag of nginx on Docker Hub.
+    explanation: The command does not contact Docker Hub. It lists local images only.
+  - id: b
+    text: The images on the local machine and the newest tag on Docker Hub.
+    explanation: It adds nothing from a registry. Only local images appear.
+  - id: c
+    text: Only the images stored on the local machine.
+    explanation: Correct. `docker image ls` lists the local image store and never asks a registry.
+  correct_option: c
+  explanation: The local image list holds what was pulled or built on this machine. Registries are not part of it.
+- id: ats137-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the columns of docker image ls.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-docker-image-ls-shows.md
+  prompt: In the default output of `docker image ls` on Docker Engine 29, what does `U` in the `EXTRA` column mean?
+  options:
+  - id: a
+    text: The image has an update on Docker Hub.
+    explanation: The list never checks a registry for updates.
+  - id: b
+    text: The image has no tag.
+    explanation: An image without a name shows as `<untagged>` in the `IMAGE` column.
+  - id: c
+    text: The image is still downloading.
+    explanation: Images appear in the list only after the pull finishes.
+  - id: d
+    text: A container uses the image.
+    explanation: Correct. `U` marks images in use by a container.
+  correct_option: d
+  explanation: An empty `EXTRA` field means no container uses the image.
+- id: ats137-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the relation between tags and image IDs.
+  source_readings:
+  - sections/section-010/module-10/course-020-tags-ids-and-sizes.md
+  prompt: '`docker image ls` shows `probe:1.0` and `probe:1.1` with the same ID. What is true?'
+  options:
+  - id: a
+    text: Docker stores two copies with the same content.
+    explanation: '`docker tag` copies nothing. It only records another name for the image ID.'
+  - id: b
+    text: One of the two images is broken.
+    explanation: Several names for one ID is normal after `docker tag`.
+  - id: c
+    text: Both names point to one image, stored once.
+    explanation: Correct. The same ID means the same image, however many names it has.
+  correct_option: c
+  explanation: The ID identifies the image content. Tags are names that point to it.
+- id: ats137-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Add a name to an image with docker tag.
+  source_readings:
+  - sections/section-010/module-10/course-020-tags-ids-and-sizes.md
+  prompt: What does `docker tag alpine:3.24.4 probe:1.0` do?
+  options:
+  - id: a
+    text: It adds the name `probe:1.0` to the existing image, and `alpine:3.24.4` keeps working.
+    explanation: Correct. A tag is one more name for the same image ID.
+  - id: b
+    text: It renames the image, so `alpine:3.24.4` disappears.
+    explanation: The old name stays. `docker tag` only adds a name.
+  - id: c
+    text: It downloads `probe:1.0` from Docker Hub.
+    explanation: '`docker tag` works on local images and downloads nothing.'
+  correct_option: a
+  explanation: To remove the old name, you would run `docker image rm alpine:3.24.4` afterwards.
+- id: ats137-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Print the full image ID.
+  source_readings:
+  - sections/section-010/module-10/course-020-tags-ids-and-sizes.md
+  prompt: Which command prints the full ID of `nginx:1.30.8-alpine`, starting with `sha256:`?
+  options:
+  - id: a
+    text: '`docker image ls -q nginx:1.30.8-alpine`'
+    explanation: '`-q` prints the short 12-character ID.'
+  - id: b
+    text: '`docker image inspect --format ''{{.Id}}'' nginx:1.30.8-alpine`'
+    explanation: Correct. The `Id` field holds the full SHA-256 ID.
+  - id: c
+    text: '`docker tag --id nginx:1.30.8-alpine`'
+    explanation: '`docker tag` has no option to print IDs.'
+  correct_option: b
+  explanation: '`docker image ls --no-trunc` also shows full IDs, in the older column layout.'
+- id: ats137-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain disk usage and content size.
+  source_readings:
+  - sections/section-010/module-10/course-020-tags-ids-and-sizes.md
+  prompt: Why can the sum of the `DISK USAGE` column be larger than the space images really take?
+  options:
+  - id: a
+    text: Each tag of an image is a row, and shared images and layers are counted in every row.
+    explanation: Correct. The same image under three names appears three times.
+  - id: b
+    text: '`DISK USAGE` counts the size on Docker Hub.'
+    explanation: It is the unpacked size on this disk, not a registry size.
+  - id: c
+    text: Docker adds the size of running containers to every image.
+    explanation: Container data is not part of the image rows.
+  correct_option: a
+  explanation: Sizes repeat for every tag of an image, so a sum of the column overstates the real use.
+- id: ats137-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Filter and format the image list.
+  source_readings:
+  - sections/section-010/module-10/course-030-filter-and-format-the-list.md
+  prompt: You need one line per tag of the repository `probe`, written as `repository:tag`. Which command prints that?
+  options:
+  - id: a
+    text: '`docker image ls -q probe`'
+    explanation: '`-q` prints IDs, not names.'
+  - id: b
+    text: '`docker image ls probe --format ''{{.Repository}}:{{.Tag}}''`'
+    explanation: Correct. The repository argument picks the rows and the template prints the two fields.
+  - id: c
+    text: '`docker image ls --filter dangling=true probe`'
+    explanation: '`dangling=true` lists images without a name.'
+  - id: d
+    text: '`docker image ls hello --format ''{{.Name}}''`'
+    explanation: The repository is `probe`, and the field `.Name` is not a column of the list.
+  correct_option: b
+  explanation: Quote the template with single quotes, so the shell does not change it.
+- id: ats137-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Filter the image list by reference.
+  source_readings:
+  - sections/section-010/module-10/course-030-filter-and-format-the-list.md
+  prompt: Which images match `docker image ls --filter 'reference=alpine*'`?
+  options:
+  - id: a
+    text: Every image with `alpine` anywhere in its name, such as `nginx:1.30.8-alpine`.
+    explanation: The tag is not matched by `alpine*`. Use `reference=*:*alpine` for a tag.
+  - id: b
+    text: Only images that use Alpine as their base.
+    explanation: The filter compares names, not image content.
+  - id: c
+    text: Repositories whose name starts with `alpine`, such as `alpine:3.24.4`.
+    explanation: Correct. The pattern starts at the repository name.
+  correct_option: c
+  explanation: '`reference` patterns match the name, starting with the repository.'

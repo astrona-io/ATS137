@@ -1,0 +1,241 @@
+# Course manifest for ATS137 - Images and Registries (Docker Fundamentals, ATP026).
+#
+# Docker Fundamentals has no certification exam: the certification block
+# names the course (code DOCKER), as in the Tekton track, with no domain,
+# weight or exam key. The domain weight is in ATP026 path.yaml.
+training:
+  id: ATS137
+  title: 'Docker Fundamentals: Images and Registries'
+  maturity: alpha
+  description: 'Beginner course material for the Images and Registries domain of Docker Fundamentals:
+    listing local images, image names, registries, tags and digests, pulling and pushing, image layers
+    with docker history and docker image inspect, and removing images to reclaim disk space.
+
+    '
+  certification:
+    name: Docker Fundamentals
+    code: DOCKER
+    provider: Astrona
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Images And Registries
+  description: 'List local images, understand image names, tags and digests, pull from a registry, read
+    the layers of an image, and clean up images safely.
+
+    '
+  status: alpha
+  content:
+  - type: reading
+    title: Images And Registries
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: List Local Images
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: What docker image ls Shows
+    path: sections/section-010/module-10/course-010-what-docker-image-ls-shows.md
+  - type: reading
+    title: Tags, IDs And Sizes
+    path: sections/section-010/module-10/course-020-tags-ids-and-sizes.md
+  - type: reading
+    title: Filter And Format The List
+    path: sections/section-010/module-10/course-030-filter-and-format-the-list.md
+  - type: reading
+    title: Read Image IDs And Tags — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Read Image IDs And Tags
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: images-and-registries
+    task_kind: troubleshooting
+    learning_goals:
+    - Read the full ID of an image
+    - List the tags of one repository
+    - Find the tags that point to the same image
+    tags:
+    - images
+    - image-id
+    - tags
+    resources:
+    - name: docker image ls
+      url: https://docs.docker.com/reference/cli/docker/image/ls/
+    - name: docker image inspect
+      url: https://docs.docker.com/reference/cli/docker/image/inspect/
+  - type: reading
+    title: Read Image IDs And Tags — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: List Local Images'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Registries, Image Names, Tags And Digests
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Registries And Image Names
+    path: sections/section-010/module-20/course-010-registries-and-image-names.md
+  - type: reading
+    title: Tags And Digests
+    path: sections/section-010/module-20/course-020-tags-and-digests.md
+  - type: reading
+    title: Push And Pull With A Registry
+    path: sections/section-010/module-20/course-030-push-and-pull-with-a-registry.md
+  - type: reading
+    title: Pull From A Registry And Push A Second Tag — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Pull From A Registry And Push A Second Tag
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: images-and-registries
+    task_kind: build
+    learning_goals:
+    - Pull an image from a registry by its full name
+    - Read the digest of an image in a registry
+    - Add a second tag to an image and push it
+    tags:
+    - registry
+    - pull
+    - push
+    - digest
+    resources:
+    - name: docker image pull
+      url: https://docs.docker.com/reference/cli/docker/image/pull/
+    - name: docker image tag
+      url: https://docs.docker.com/reference/cli/docker/image/tag/
+    - name: docker image push
+      url: https://docs.docker.com/reference/cli/docker/image/push/
+  - type: reading
+    title: Pull From A Registry And Push A Second Tag — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Registries, Image Names, Tags And Digests'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Image Layers
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: An Image Is A Stack Of Layers
+    path: sections/section-010/module-30/course-010-an-image-is-a-stack-of-layers.md
+  - type: reading
+    title: Read Layers With docker history
+    path: sections/section-010/module-30/course-020-read-layers-with-history.md
+  - type: reading
+    title: Read The Image Configuration With docker image inspect
+    path: sections/section-010/module-30/course-030-image-config-with-inspect.md
+  - type: reading
+    title: Take An Image Apart — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Take An Image Apart
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: images-and-registries
+    task_kind: troubleshooting
+    learning_goals:
+    - Count the layers of an image
+    - Read a setting from the image configuration
+    - Find the build step that added the largest layer
+    tags:
+    - images
+    - layers
+    - docker-history
+    - docker-inspect
+    resources:
+    - name: docker image history
+      url: https://docs.docker.com/reference/cli/docker/image/history/
+    - name: docker image inspect
+      url: https://docs.docker.com/reference/cli/docker/image/inspect/
+  - type: reading
+    title: Take An Image Apart — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Image Layers'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Remove Images And Reclaim Space
+    path: sections/section-010/module-40/course-000.md
+  - type: reading
+    title: Remove Images With docker image rm
+    path: sections/section-010/module-40/course-010-remove-images-with-rmi.md
+  - type: reading
+    title: Dangling Images And docker image prune
+    path: sections/section-010/module-40/course-020-dangling-images-and-prune.md
+  - type: reading
+    title: Reclaim Space With docker system df
+    path: sections/section-010/module-40/course-030-reclaim-space-with-system-df.md
+  - type: reading
+    title: Clean Up Images Without Breaking A Container — Task
+    path: sections/section-010/module-40/labs/lab-01/question.md
+  - type: lab
+    title: Clean Up Images Without Breaking A Container
+    path: sections/section-010/module-40/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: images-and-registries
+    task_kind: troubleshooting
+    learning_goals:
+    - Remove image tags without removing the images other tags use
+    - Remove dangling images
+    - Keep images that running containers use, and read docker system df
+    tags:
+    - images
+    - prune
+    - disk-usage
+    resources:
+    - name: docker image rm
+      url: https://docs.docker.com/reference/cli/docker/image/rm/
+    - name: docker image prune
+      url: https://docs.docker.com/reference/cli/docker/image/prune/
+    - name: docker system df
+      url: https://docs.docker.com/reference/cli/docker/system/df/
+  - type: reading
+    title: Clean Up Images Without Breaking A Container — Solution
+    path: sections/section-010/module-40/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-40/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Remove Images And Reclaim Space'
+    path: sections/section-010/module-40/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 12
+    pass_score: 70

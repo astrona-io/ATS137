@@ -1,0 +1,169 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats137-010-04
+course_id: ATS137
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Remove Images And Reclaim Space
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats137-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Remove image names with docker image rm.
+  source_readings:
+  - sections/section-010/module-40/course-010-remove-images-with-rmi.md
+  prompt: '`alpine:3.24.4` and `cargo:1.0` have the same ID. What does `docker image rm cargo:1.0` do?'
+  options:
+  - id: a
+    text: It deletes the image, so `alpine:3.24.4` is gone too.
+    explanation: The image is deleted only with its last name.
+  - id: b
+    text: It fails, because the image has two names.
+    explanation: That failure happens when you remove by ID, not by name.
+  - id: c
+    text: 'It removes only the name `cargo:1.0` and prints `Untagged: cargo:1.0`.'
+    explanation: Correct. The image stays for its other name.
+  correct_option: c
+  explanation: '`Deleted:` lines appear only when the last name goes and no container uses the image.'
+- id: ats137-010-04-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain removal conflicts.
+  source_readings:
+  - sections/section-010/module-40/course-010-remove-images-with-rmi.md
+  prompt: '`docker image rm f59abe656b69` fails with `image is referenced in multiple repositories`. Why?'
+  options:
+  - id: a
+    text: The ID names the image, which has several names, and Docker refuses to guess.
+    explanation: Correct. Remove the names one by one, or force it on purpose.
+  - id: b
+    text: A running container uses the image.
+    explanation: That conflict names the container that uses the image.
+  - id: c
+    text: The ID is too short.
+    explanation: Short IDs work when they are unique.
+  correct_option: a
+  explanation: With `-f`, Docker Engine removes every name and the image.
+- id: ats137-010-04-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Remove an image that a container uses.
+  source_readings:
+  - sections/section-010/module-40/course-010-remove-images-with-rmi.md
+  prompt: The container `orbit` runs from `cargo:1.0`. What happens with `docker image rm -f cargo:1.0`?
+  options:
+  - id: a
+    text: The container stops and the image is deleted.
+    explanation: '`-f` on `docker image rm` never stops containers.'
+  - id: b
+    text: The name is removed, the image stays because the container uses it, and it becomes dangling.
+    explanation: Correct. The container keeps running and shows a bare ID.
+  - id: c
+    text: The command fails even with `-f`.
+    explanation: With a name, `-f` removes the name.
+  correct_option: b
+  explanation: The safe order is to remove the container first, then the image.
+- id: ats137-010-04-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a dangling image is.
+  source_readings:
+  - sections/section-010/module-40/course-020-dangling-images-and-prune.md
+  prompt: Which action leaves a dangling image on Docker Engine 29?
+  options:
+  - id: a
+    text: '`docker tag alpine:3.24.4 cargo:1.0`.'
+    explanation: That adds a name; it does not remove one.
+  - id: b
+    text: '`docker build .` without `-t`.'
+    explanation: Correct. The image gets no name and shows as `<untagged>`.
+  - id: c
+    text: '`docker pull alpine:3.24.4`.'
+    explanation: A pull gives the image the name you asked for.
+  correct_option: b
+  explanation: Forced removal of a name used by a container also leaves one.
+- id: ats137-010-04-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find and remove dangling images.
+  source_readings:
+  - sections/section-010/module-40/course-020-dangling-images-and-prune.md
+  prompt: Which command removes every dangling image that no container uses, without asking?
+  options:
+  - id: a
+    text: '`docker image prune -f`'
+    explanation: Correct. `-f` skips the question.
+  - id: b
+    text: '`docker image prune -a -f`'
+    explanation: '`-a` removes every unused image, not only dangling ones.'
+  - id: c
+    text: '`docker image rm --filter dangling=true`'
+    explanation: '`docker image rm` has no `--filter` option.'
+  correct_option: a
+  explanation: '`docker image ls --filter dangling=true` lists them first.'
+- id: ats137-010-04-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose between docker image prune and docker image prune -a.
+  source_readings:
+  - sections/section-010/module-40/course-020-dangling-images-and-prune.md
+  prompt: A machine has no internet access. Why is `docker image prune -a` risky there?
+  options:
+  - id: a
+    text: It removes running containers.
+    explanation: Prune never removes running containers or their images.
+  - id: b
+    text: It needs internet access to work.
+    explanation: Prune is a local operation.
+  - id: c
+    text: It removes every image without a container, including base images that cannot be pulled again.
+    explanation: Correct. Read the warning before you answer `y`.
+  correct_option: c
+  explanation: The plain form removes dangling images only.
+- id: ats137-010-04-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read disk usage with docker system df.
+  source_readings:
+  - sections/section-010/module-40/course-030-reclaim-space-with-system-df.md
+  prompt: What does `ACTIVE` mean in the `Images` row of `docker system df`?
+  options:
+  - id: a
+    text: The number of images pulled today.
+    explanation: The column does not count by time.
+  - id: b
+    text: The number of images that a container uses.
+    explanation: Correct. Images without a container are not active.
+  - id: c
+    text: The number of images with a tag.
+    explanation: Tagged images are not active unless a container uses them.
+  correct_option: b
+  explanation: '`RECLAIMABLE` is the space you get back by removing what is not active.'
+- id: ats137-010-04-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know what docker system prune removes.
+  source_readings:
+  - sections/section-010/module-40/course-030-reclaim-space-with-system-df.md
+  prompt: What does `docker system prune` without options leave in place?
+  options:
+  - id: a
+    text: Stopped containers.
+    explanation: Stopped containers are removed.
+  - id: b
+    text: Dangling images.
+    explanation: Dangling images are removed.
+  - id: c
+    text: Named volumes and images that have a name.
+    explanation: Correct. Without `-a` and `--volumes`, it removes stopped containers, unused networks, dangling images and unused build cache.
+  correct_option: c
+  explanation: '`-a` adds all unused images, and `--volumes` adds unused anonymous volumes.'

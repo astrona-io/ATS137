@@ -1,0 +1,169 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats137-010-03
+course_id: ATS137
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Image Layers
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats137-010-03-q01
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Describe an image as a stack of layers.
+  source_readings:
+  - sections/section-010/module-30/course-010-an-image-is-a-stack-of-layers.md
+  prompt: Which Dockerfile instructions add a file system layer to an image?
+  options:
+  - id: a
+    text: '`ENV`, `LABEL` and `CMD`'
+    explanation: These change only the image configuration.
+  - id: b
+    text: '`RUN`, `COPY` and `ADD`'
+    explanation: Correct. These instructions change files.
+  - id: c
+    text: Every instruction adds one layer.
+    explanation: Configuration instructions add a history row but no layer.
+  correct_option: b
+  explanation: Count layers with `RootFS.Layers`, not with history rows.
+- id: ats137-010-03-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why deleting files in a later step does not shrink an image.
+  source_readings:
+  - sections/section-010/module-30/course-010-an-image-is-a-stack-of-layers.md
+  prompt: A Dockerfile has `RUN head -c 5000000 /dev/urandom > /opt/blob.bin` and, in a later step, `RUN rm /opt/blob.bin`. What happens to the image size?
+  options:
+  - id: a
+    text: The 5 MB stay in the image, because the file is still in the lower layer.
+    explanation: Correct. The later layer only marks the file as deleted.
+  - id: b
+    text: The image shrinks by 5 MB, because the file is gone.
+    explanation: Lower layers are read-only. The bytes stay in them.
+  - id: c
+    text: The build fails, because a layer cannot delete files.
+    explanation: The build works; the file only becomes invisible.
+  correct_option: a
+  explanation: Create and delete temporary files in the same `RUN` step.
+- id: ats137-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how images share layers.
+  source_readings:
+  - sections/section-010/module-30/course-010-an-image-is-a-stack-of-layers.md
+  prompt: Two images on one machine use the same Alpine base layer. How much space does that layer take?
+  options:
+  - id: a
+    text: It is stored once per image.
+    explanation: Layers with the same digest are not stored twice.
+  - id: b
+    text: It is stored once and shared by both images.
+    explanation: Correct. Docker Engine stores each layer once per machine.
+  - id: c
+    text: It is stored once per container.
+    explanation: Containers add only their own writable layer.
+  correct_option: b
+  explanation: A registry also skips layers that the other side already has during a push or pull.
+- id: ats137-010-03-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the build steps with docker history.
+  source_readings:
+  - sections/section-010/module-30/course-020-read-layers-with-history.md
+  prompt: '`docker history` shows `<missing>` in the `IMAGE` column for most rows. What does it mean?'
+  options:
+  - id: a
+    text: The layers of those steps are missing and the image is broken.
+    explanation: The layers are there. Only an intermediate image ID is missing.
+  - id: b
+    text: Nothing is wrong; those steps have no image of their own on this machine.
+    explanation: Correct. `<missing>` is normal, especially for pulled images and BuildKit builds.
+  - id: c
+    text: The steps failed during the build.
+    explanation: Failed steps do not appear in the history.
+  correct_option: b
+  explanation: The history lists steps newest first, with `CREATED BY` and the size each step added.
+- id: ats137-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Print exact history values.
+  source_readings:
+  - sections/section-010/module-30/course-020-read-layers-with-history.md
+  prompt: You want to sort build steps by size reliably. Which options help?
+  options:
+  - id: a
+    text: '`-q --digests`'
+    explanation: '`docker history` has `-q`, but no `--digests`, and IDs do not help sorting.'
+  - id: b
+    text: '`--all`'
+    explanation: '`docker history` has no `--all` option.'
+  - id: c
+    text: '`--no-trunc --human=false`'
+    explanation: Correct. `--human=false` prints bytes and `--no-trunc` keeps full commands.
+  correct_option: c
+  explanation: Human-readable sizes like `8.95MB` and `4.1kB` do not sort correctly with `sort -n`.
+- id: ats137-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Count the layers of an image.
+  source_readings:
+  - sections/section-010/module-30/course-030-image-config-with-inspect.md
+  prompt: Which command prints the number of layers of `relay:1.0`?
+  options:
+  - id: a
+    text: '`docker image inspect --format ''{{len .RootFS.Layers}}'' relay:1.0`'
+    explanation: Correct. `RootFS.Layers` holds one digest per layer.
+  - id: b
+    text: '`docker history -q relay:1.0 | wc -l`'
+    explanation: History rows include configuration steps without a layer.
+  - id: c
+    text: '`docker image ls --format ''{{.Layers}}'' relay:1.0`'
+    explanation: The list has no `Layers` field.
+  correct_option: a
+  explanation: '`len` counts the items of a list in a Go template.'
+- id: ats137-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the image configuration with docker image inspect.
+  source_readings:
+  - sections/section-010/module-30/course-030-image-config-with-inspect.md
+  prompt: Where does `docker image inspect` show the environment variables a container gets by default?
+  options:
+  - id: a
+    text: '`RootFS.Layers`'
+    explanation: That field lists layer digests.
+  - id: b
+    text: '`Config.Env`'
+    explanation: Correct. `ENV` in a Dockerfile writes the variable there.
+  - id: c
+    text: '`RepoTags`'
+    explanation: That field lists the names of the image.
+  correct_option: b
+  explanation: Print it as JSON with `{{json .Config.Env}}`, or one per line with `range`.
+- id: ats137-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Use Go templates with docker image inspect.
+  source_readings:
+  - sections/section-010/module-30/course-030-image-config-with-inspect.md
+  prompt: '`docker image inspect --format ''{{.config.env}}'' relay:1.0` fails. Why?'
+  options:
+  - id: a
+    text: '`--format` does not work with `docker image inspect`.'
+    explanation: It works; the field name is wrong.
+  - id: b
+    text: Field names are case-sensitive; the path is `.Config.Env`.
+    explanation: Correct. The error says `map has no entry for key "config"`.
+  - id: c
+    text: The image has no environment variables.
+    explanation: Even then, `.Config.Env` would print an empty value, not an error.
+  correct_option: b
+  explanation: Paths in templates follow the exact field names of the JSON.

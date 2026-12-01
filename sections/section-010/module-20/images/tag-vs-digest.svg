@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">A tag moves, a digest does not</title>
+  <desc id="desc">Before a new push, the tag myapp:1.0 points to manifest sha256:aaa. After the owner pushes a new image with the same tag, myapp:1.0 points to manifest sha256:bbb. The reference myapp@sha256:aaa still names the old manifest.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <rect x="20" y="20" width="720" height="240" rx="10" class="frame"/>
+  <text x="40" y="46" class="label">REGISTRY: repository myapp</text>
+  <rect x="440" y="70" width="270" height="60" rx="8" class="box"/>
+  <text x="575" y="96" text-anchor="middle" class="strong">manifest (old push)</text>
+  <text x="575" y="118" text-anchor="middle" class="code">sha256:aaa...</text>
+  <rect x="440" y="170" width="270" height="60" rx="8" class="ok"/>
+  <text x="575" y="196" text-anchor="middle" class="strong">manifest (new push)</text>
+  <text x="575" y="218" text-anchor="middle" class="code">sha256:bbb...</text>
+  <rect x="50" y="80" width="230" height="40" rx="6" class="blue"/>
+  <text x="165" y="105" text-anchor="middle" class="code">myapp@sha256:aaa...</text>
+  <path d="M280 100 H440" class="line"/>
+  <text x="360" y="92" text-anchor="middle" class="label good">always</text>
+  <rect x="50" y="180" width="230" height="40" rx="6" class="ask"/>
+  <text x="165" y="205" text-anchor="middle" class="code">myapp:1.0</text>
+  <path d="M280 200 H440" class="line"/>
+  <text x="360" y="192" text-anchor="middle" class="label good">now</text>
+  <path d="M280 192 L440 115" class="line" stroke-dasharray="6 4" style="stroke:#c53030"/>
+  <text x="330" y="150" text-anchor="middle" class="label bad">before</text>
+</svg>

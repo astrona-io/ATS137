@@ -6,6 +6,7 @@
 training:
   id: ATS137
   title: 'Docker Fundamentals: Images and Registries'
+  maturity: alpha
   description: 'Beginner course material for the Images and Registries domain of Docker Fundamentals:
     listing local images, image names, registries, tags and digests, pulling and pushing, image layers
     with docker history and docker image inspect, and removing images to reclaim disk space.
@@ -69,6 +70,10 @@ modules:
     - Read the full ID of an image
     - List the tags of one repository
     - Find the tags that point to the same image
+    tags:
+    - images
+    - image-id
+    - tags
     resources:
     - name: docker image ls
       url: https://docs.docker.com/reference/cli/docker/image/ls/
@@ -111,6 +116,11 @@ modules:
     - Pull an image from a registry by its full name
     - Read the digest of an image in a registry
     - Add a second tag to an image and push it
+    tags:
+    - registry
+    - pull
+    - push
+    - digest
     resources:
     - name: docker image pull
       url: https://docs.docker.com/reference/cli/docker/image/pull/
@@ -155,6 +165,11 @@ modules:
     - Count the layers of an image
     - Read a setting from the image configuration
     - Find the build step that added the largest layer
+    tags:
+    - images
+    - layers
+    - docker-history
+    - docker-inspect
     resources:
     - name: docker image history
       url: https://docs.docker.com/reference/cli/docker/image/history/
@@ -197,6 +212,10 @@ modules:
     - Remove image tags without removing the images other tags use
     - Remove dangling images
     - Keep images that running containers use, and read docker system df
+    tags:
+    - images
+    - prune
+    - disk-usage
     resources:
     - name: docker image rm
       url: https://docs.docker.com/reference/cli/docker/image/rm/

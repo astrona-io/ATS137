@@ -64,7 +64,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: images-and-registries
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Read the full ID of an image
     - List the tags of one repository
@@ -150,7 +150,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: images-and-registries
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Count the layers of an image
     - Read a setting from the image configuration
@@ -192,7 +192,7 @@ modules:
     difficulty: beginner
     estimated_duration: 15m
     topic: images-and-registries
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Remove image tags without removing the images other tags use
     - Remove dangling images
